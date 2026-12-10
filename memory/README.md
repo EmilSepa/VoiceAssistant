@@ -43,7 +43,7 @@ Both containers restart automatically. The memory DB lives in `./memory/memory.d
 ## Connecting it to Home Assistant
 
 1. Add the [Model Context Protocol](https://www.home-assistant.io/integrations/mcp/) integration (Settings → Devices & Services → Add Integration → Model Context Protocol). This is the **client** integration — it lets HA consume an external MCP server. (Don't confuse it with *MCP Server*, which points the other way, exposing Home Assistant's own tools to outside clients.)
-2. Give it the proxy's endpoint — the `baseURL` from [proxy.json](proxy.json) (or `http://<host>:14000`).
+2. Give it the proxy's endpoint — the `baseURL` from [proxy.json](proxy.json) with path /memory/mcp (eg. baseURL/memory/mcp) (or `http://<host>:14000/memory/mcp`).
 3. After the integration is set up, **enable it for your conversation agent**: open the LLM/conversation integration's options and add the memory server to its list of exposed tools/services. Until you do this the model can't see `memory_search`, even though the integration is connected.
 
 Once exposed, the `memory_search` tool shows up to the model and the primary prompt's memory rules take effect.
